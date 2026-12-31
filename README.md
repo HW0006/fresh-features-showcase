@@ -2,7 +2,7 @@
 
 **[Open the showcase page](https://hw0006.github.io/fresh-features-showcase/)**
 
-![Comic: a robot sorts mixed-up play records, crashes and lets late ones back in, then learns to write down where it stopped. Wrong rows go from 83 to 0.](img/comic.webp)
+![Comic: a robot sorts mixed-up play records, crashes and lets late ones back in, then a nurse helps it fix the mistake by writing down where it stopped. Wrong rows go from 83 to 0.](img/comic.webp)
 
 A small real-time feature store for machine learning: Kafka, Flink (Java), Iceberg, Cassandra and Spark.
 
