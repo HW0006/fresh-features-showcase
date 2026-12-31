@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fresh Features</title>
+<meta name="description" content="A small real-time feature store for machine learning, built with Kafka, Flink, Iceberg, Cassandra and Spark.">
+<meta property="og:title" content="Fresh Features: messy events in, right numbers out">
+<meta property="og:description" content="510,071 events, one crash on purpose, and 0 wrong rows.">
+<meta property="og:image" content="https://hw0006.github.io/fresh-features-showcase/img/share.jpg">
+<style>
+:root{color-scheme:light;--paper:#fdf0df;--ink:#2b2a2c;--teal:#17605c;--yellow:#f8cf6d;--red:#c13a1a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main>*,footer{padding:0 max(20px,calc(50vw - 560px))}
+h1,h2,.big,.time{font-family:"Chalkboard SE","Comic Sans MS","Comic Neue",sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:28px;margin-bottom:14px}
+p{max-width:66ch;margin:0 0 14px}
+.top{padding-top:44px;padding-bottom:24px}.top p{font-size:20px;margin:14px 0 0}
+.comic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;padding-bottom:44px}
+figure{margin:0}figure svg{display:block;width:100%;height:auto;border:4px solid var(--ink);border-radius:12px;font-family:"Chalkboard SE","Comic Sans MS","Comic Neue",sans-serif}
+figcaption{padding-top:8px;font-size:16px}
+section{padding-top:52px!important;padding-bottom:52px!important}
+.teal{background:var(--teal);color:#fff}.yellow{background:var(--yellow)}
+.demo{padding-top:32px!important;padding-bottom:36px!important}
+.plays{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;list-style:none;margin:0 0 20px;padding:0}
+.plays li{background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:12px;padding:14px;font-size:16px;line-height:1.4}
+.time{font-size:28px;display:block}.plays b{display:block;margin-top:8px}
+.js .plays li.wait{opacity:.35}.js .plays li.wait b,.js .plays li.wait span:last-child{visibility:hidden}
+.count{font-size:20px;margin:0 0 16px}
+button{font:inherit;font-weight:700;min-height:46px;padding:8px 22px;border:3px solid var(--ink);border-radius:999px;background:var(--yellow);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:4px solid #fff;outline-offset:2px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}.big{font-size:clamp(34px,4.4vw,50px);color:var(--red);display:block}
+dl{display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px 28px;margin:0}dt{font-weight:700}dd{margin:0}
+.limits li{max-width:66ch;margin-bottom:8px}.limits{padding-left:22px;margin:0}
+footer{padding-top:28px;padding-bottom:40px;font-size:15px}
+@media(max-width:860px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.plays{grid-template-columns:minmax(0,1fr)}.plays li{display:grid;grid-template-columns:88px minmax(0,1fr);column-gap:12px}.plays b{margin:0}.time{grid-row:span 2}}
+@media(max-width:640px){.comic{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:14px}}
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+<h1>Messy events in, right numbers out</h1>
+<p>Fresh Features is a small feature store for machine learning. It counts what people watch as it happens, even when the events arrive out of order, twice, or hours late.</p>
+</div>
+<div class="comic">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="bot" stroke="#2b2a2c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M60 26V8" fill="none"/><circle cx="60" cy="6" r="8" fill="#c13a1a"/>
+<rect x="42" y="164" width="12" height="26" rx="4" fill="#2b2a2c"/><rect x="68" y="164" width="12" height="26" rx="4" fill="#2b2a2c"/>
+<rect x="24" y="100" width="72" height="68" rx="12" fill="#2a8a85"/><rect x="42" y="118" width="36" height="24" rx="4" fill="#fdf0df"/>
+<rect x="8" y="24" width="104" height="72" rx="18" fill="#2a8a85"/><rect x="20" y="36" width="80" height="48" rx="12" fill="#16233a"/></g>
+<g id="happy"><circle cx="44" cy="56" r="6" fill="#f8cf6d"/><circle cx="76" cy="56" r="6" fill="#f8cf6d"/><path d="M50 68q10 9 20 0" fill="none" stroke="#f8cf6d" stroke-width="4" stroke-linecap="round"/></g>
+<g id="dizzy" fill="none" stroke="#f8cf6d" stroke-width="4" stroke-linecap="round"><path d="M38 50l12 12M50 50l-12 12M70 50l12 12M82 50l-12 12M50 74q5-6 10 0t10 0"/></g>
+<g id="nurse" stroke="#2b2a2c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M22 92Q4 140 0 196H120Q116 140 98 92Z" fill="#fff"/><path d="M34 88h52l10 108H24Z" fill="#fffaf2"/>
+<path d="M44 90q-2 34 16 34t16-34" fill="none" stroke="#6b7280"/><circle cx="60" cy="128" r="6" fill="#d1d5db"/>
+<circle cx="102" cy="58" r="15" fill="#2b2a2c"/><circle cx="60" cy="48" r="40" fill="#f6cfae"/>
+<path d="M20 50Q18 4 60 4t40 46Q88 24 52 22 34 26 20 50Z" fill="#2b2a2c"/>
+<circle cx="44" cy="54" r="3" fill="#2b2a2c"/><circle cx="74" cy="54" r="3" fill="#2b2a2c"/></g>
+<path id="smile" d="M50 68q9 8 18 0" fill="none" stroke="#2b2a2c" stroke-width="4" stroke-linecap="round"/>
+<path id="oh" d="M51 72q8-7 16 0" fill="none" stroke="#2b2a2c" stroke-width="4" stroke-linecap="round"/>
+</defs></svg>
+<figure><svg viewBox="0 0 560 390" role="img" aria-label="A nurse asks a robot: How many plays in the last hour? Tickets marked 10:01, 10:03, 10:02 and 10:03 are flying in. The robot says: Hmm. They came in all mixed up!"><rect width="560" height="390" fill="#a9d3cb"/><rect y="330" width="560" height="60" fill="#efe2c8"/><use href="#nurse" x="36" y="166"/><use href="#smile" x="36" y="166"/><g transform="translate(400 170)"><g fill="none" stroke="#2b2a2c" stroke-width="10" stroke-linecap="round"><path d="M24 114Q6 126 8 146M96 114Q114 126 112 146"/></g><use href="#bot"/><use href="#happy"/></g><path d="M88 92L98 116L112 92Z" fill="#fffaf2" stroke="#2b2a2c" stroke-width="4" stroke-linejoin="round"/><rect x="18" y="18" width="262" height="76" rx="16" fill="#fffaf2" stroke="#2b2a2c" stroke-width="4"/><rect x="89" y="87" width="21" height="7" fill="#fffaf2"/><text x="149.0" y="48" font-size="22" fill="#2b2a2c" text-anchor="middle">How many plays</text><text x="149.0" y="75" font-size="22" fill="#2b2a2c" text-anchor="middle">in the last hour?</text><path d="M450 92L460 116L474 92Z" fill="#fffaf2" stroke="#2b2a2c" stroke-width="4" stroke-linejoin="round"/><rect x="300" y="18" width="242" height="76" rx="16" fill="#fffaf2" stroke="#2b2a2c" stroke-width="4"/><rect x="451" y="87" width="21" height="7" fill="#fffaf2"/><text x="421.0" y="48" font-size="22" fill="#2b2a2c" text-anchor="middle">Hmm. They came</text><text x="421.0" y="75" font-size="22" fill="#2b2a2c" text-anchor="middle">in all mixed up!</text><g transform="translate(196 196) rotate(-9)"><rect width="88" height="42" rx="6" fill="#fffaf2" stroke="#2b2a2c" stroke-width="4"/><text x="44" y="29" font-size="22" fill="#2b2a2c" text-anchor="middle">10:01</text></g><g transform="translate(280 226) rotate(7)"><rect width="88" height="42" rx="6" fill="#fffaf2" stroke="#2b2a2c" stroke-width="4"/><text x="44" y="29" font-size="22" fill="#2b2a2c" text-anchor="middle">10:03</text></g><g transform="translate(188 272) rotate(5)"><rect width="88" height="42" rx="6" fill="#fffaf2" stroke="#2b2a2c" stroke-width="4"/><text x="44" y="29" font-size="22" fill="#2b2a2c" text-anchor="middle">10:02</text></g><g transform="translate(284 292) rotate(-6)"><rect width="88" height="42" rx="6" fill="#fffaf2" stroke="#2b2a2c" stroke-width="4"/><text x="44" y="29" font-size="22" fill="#2b2a2c" text-anchor="middle">10:03</text></g></svg><figcaption lang="zh-Hant">播放紀錄一直送來，順序是亂的，有的還送了兩次。</figcaption></figure>
+<figure><svg viewBox="0 0 560 390" role="img" aria-label="The robot says: I wait a moment, then put them in order. Tickets 10:01, 10:02 and 10:03 sit in a row. The repeated ticket is crossed out. A ticket from 08:15 is in a box marked Too late."><rect width="560" height="390" fill="#f8cf6d"/><rect y="330" width="560" height="60" fill="#f3dfae"/><g transform="translate(34 170)"><g fill="none" stroke="#2b2a2c" stroke-width="10" stroke-linecap="round"><path d="M24 114Q6 126 8 146M96 114Q118 118 134 112"/></g><use href="#bot"/><use href="#happy"/></g><path d="M86 92L96 116L110 92Z" fill="#fffaf2" stroke="#2b2a2c" stroke-width="4" stroke-linejoin="round"/><rect x="18" y="18" width="340" height="76" rx="16" fill="#fffaf2" stroke="#2b2a2c" stroke-width="4"/><rect x="87" y="87" width="21" height="7" fill="#fffaf2"/><text x="188.0" y="48" font-size="22" fill="#2b2a2c" text-anchor="middle">I wait a moment,</text><text x="188.0" y="75" font-size="22" fill="#2b2a2c" text-anchor="middle">then put them in order.</text><path d="M180 196H540" stroke="#2b2a2c" stroke-width="4"/><g transform="translate(186 142) rotate(0)"><rect width="88" height="42" rx="6" fill="#fffaf2" stroke="#2b2a2c" stroke-width="4"/><text x="44" y="29" font-size="22" fill="#2b2a2c" text-anchor="middle">10:01</text></g><g transform="translate(292 142) rotate(0)"><rect width="88" height="42" rx="6" fill="#fffaf2" stroke="#2b2a2c" stroke-width="4"/><text x="44" y="29" font-size="22" fill="#2b2a2c" text-anchor="middle">10:02</text></g><g transform="translate(398 142) rotate(0)"><rect width="88" height="42" rx="6" fill="#fffaf2" stroke="#2b2a2c" stroke-width="4"/><text x="44" y="29" font-size="22" fill="#2b2a2c" text-anchor="middle">10:03</text></g><g transform="translate(210 232) rotate(0)"><rect width="88" height="42" rx="6" fill="#fffaf2" stroke="#2b2a2c" stroke-width="4"/><text x="44" y="29" font-size="22" fill="#2b2a2c" text-anchor="middle">10:03</text><path d="M8 6L80 36M80 6L8 36" stroke="#c13a1a" stroke-width="5" stroke-linecap="round"/></g><text x="254" y="304" font-size="22" fill="#2b2a2c" text-anchor="middle">same one</text><rect x="360" y="262" width="170" height="68" rx="8" fill="#e59a83" stroke="#2b2a2c" stroke-width="4"/><text x="445" y="304" font-size="22" fill="#2b2a2c" text-anchor="middle">Too late</text><g transform="translate(401 224) rotate(-4)"><rect width="88" height="42" rx="6" fill="#fffaf2" stroke="#2b2a2c" stroke-width="4"/><text x="44" y="29" font-size="22" fill="#2b2a2c" text-anchor="middle">08:15</text></g></svg><figcaption lang="zh-Hant">先等一下再排好。重複的不算，太晚到的另外放。</figcaption></figure>
+<figure><svg viewBox="0 0 560 390" role="img" aria-label="The robot has crashed and looks dizzy. It says: Crash! Um... where was I? Tickets from 08:15 and 08:40 lie in front of it. The nurse says: 83 are wrong. You let late ones back in."><rect width="560" height="390" fill="#e59a83"/><rect y="330" width="560" height="60" fill="#c87a62"/><path d="M118 150l16-36 12 26 30-22-6 32 34 4-26 22" fill="none" stroke="#f8cf6d" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><g transform="rotate(-12 120 280)"><g transform="translate(60 176)"><g fill="none" stroke="#2b2a2c" stroke-width="10" stroke-linecap="round"><path d="M24 114Q6 126 8 146M96 114Q114 126 112 146"/></g><use href="#bot"/><use href="#dizzy"/></g></g><use href="#nurse" x="406" y="166"/><use href="#oh" x="406" y="166"/><path d="M100 92L110 116L124 92Z" fill="#fffaf2" stroke="#2b2a2c" stroke-width="4" stroke-linejoin="round"/><rect x="18" y="18" width="232" height="76" rx="16" fill="#fffaf2" stroke="#2b2a2c" stroke-width="4"/><rect x="101" y="87" width="21" height="7" fill="#fffaf2"/><text x="134.0" y="48" font-size="22" fill="#2b2a2c" text-anchor="middle">Crash! Um...</text><text x="134.0" y="75" font-size="22" fill="#2b2a2c" text-anchor="middle">where was I?</text><path d="M460 92L470 116L484 92Z" fill="#fffaf2" stroke="#2b2a2c" stroke-width="4" stroke-linejoin="round"/><rect x="272" y="18" width="272" height="76" rx="16" fill="#fffaf2" stroke="#2b2a2c" stroke-width="4"/><rect x="461" y="87" width="21" height="7" fill="#fffaf2"/><text x="408.0" y="48" font-size="22" fill="#2b2a2c" text-anchor="middle">83 are wrong. You let</text><text x="408.0" y="75" font-size="22" fill="#2b2a2c" text-anchor="middle">late ones back in.</text><g transform="translate(238 206) rotate(-8)"><rect width="88" height="42" rx="6" fill="#fffaf2" stroke="#2b2a2c" stroke-width="4"/><text x="44" y="29" font-size="22" fill="#2b2a2c" text-anchor="middle">08:15</text></g><g transform="translate(272 282) rotate(6)"><rect width="88" height="42" rx="6" fill="#fffaf2" stroke="#2b2a2c" stroke-width="4"/><text x="44" y="29" font-size="22" fill="#2b2a2c" text-anchor="middle">08:40</text></g></svg><figcaption lang="zh-Hant">當機重開後，它忘了做到哪裡，把太晚的又算進去，錯了 83 筆。</figcaption></figure>
+<figure><svg viewBox="0 0 560 390" role="img" aria-label="The robot raises its arms and says: Now I write down where I stopped. A notebook reads: Done to 10:03. A card reads: Wrong rows, before 83, now 0."><rect width="560" height="390" fill="#17605c"/><rect y="330" width="560" height="60" fill="#0f4a47"/><g transform="translate(60 170)"><g fill="none" stroke="#2b2a2c" stroke-width="10" stroke-linecap="round"><path d="M24 114Q2 104 0 80M96 114Q118 104 120 80"/></g><use href="#bot"/><use href="#happy"/></g><path d="M112 92L122 116L136 92Z" fill="#fffaf2" stroke="#2b2a2c" stroke-width="4" stroke-linejoin="round"/><rect x="18" y="18" width="330" height="76" rx="16" fill="#fffaf2" stroke="#2b2a2c" stroke-width="4"/><rect x="113" y="87" width="21" height="7" fill="#fffaf2"/><text x="183.0" y="48" font-size="22" fill="#2b2a2c" text-anchor="middle">Now I write down</text><text x="183.0" y="75" font-size="22" fill="#2b2a2c" text-anchor="middle">where I stopped.</text><g transform="translate(214 150) rotate(-4)"><rect width="132" height="104" rx="6" fill="#f8cf6d" stroke="#2b2a2c" stroke-width="4"/><path d="M16 0V104" stroke="#2b2a2c" stroke-width="4"/><text x="74" y="44" font-size="22" fill="#2b2a2c" text-anchor="middle">Done to</text><text x="74" y="71" font-size="22" fill="#2b2a2c" text-anchor="middle">10:03</text></g><rect x="374" y="116" width="168" height="196" rx="10" fill="#fffaf2" stroke="#2b2a2c" stroke-width="4"/><text x="458" y="150" font-size="22" fill="#2b2a2c" text-anchor="middle">Wrong rows</text><text x="458" y="186" font-size="22" fill="#c13a1a" text-anchor="middle">Before: 83</text><text x="458" y="270" font-size="72" text-anchor="middle" fill="#17605c">0</text><text x="458" y="298" font-size="22" fill="#2b2a2c" text-anchor="middle">now</text></svg><figcaption lang="zh-Hant">現在它會記下做到哪裡。再當機一次，錯 0 筆。</figcaption></figure>
+</div>
+
+<section class="teal demo">
+<h2>How many plays did this person start in the last hour?</h2>
+<ol class="plays" id="plays">
+<li><span class="time">10:01</span><b>Counted</b><span>The first play.</span></li>
+<li><span class="time">10:03</span><b>Counted</b><span>It waits a moment, in case an earlier play is still on its way.</span></li>
+<li><span class="time">10:02</span><b>Counted, in its place</b><span>It arrived after 10:03 but happened before it.</span></li>
+<li><span class="time">10:03</span><b>Ignored</b><span>The same play, sent twice.</span></li>
+<li><span class="time">08:15</span><b>Set aside</b><span>Hours late. Its answer is already out, so it is kept in a separate table.</span></li>
+</ol>
+<p class="count" id="count" aria-live="polite">Five events arrived. The answer at 10:03 is 3 plays.</p>
+<button id="next" hidden>Next event</button>
+</section>
+
+<section>
+<h2>One full run, with a crash on purpose</h2>
+<div class="nums">
+<div><span class="big">510,071</span>events replayed in 18.8 seconds, crash and restart included</div>
+<div><span class="big">0</span>wrong rows out of 499,771, checked by a second program that recounts everything</div>
+<div><span class="big">0</span>of 5,000 training rows used a number from the future</div>
+<div><span class="big">1.3 s</span>from a play to its new numbers being ready, for a typical play</div>
+</div>
+</section>
+
+<section class="yellow">
+<h2>The bug the check caught</h2>
+<p>The first full run had 83 wrong rows. After the crash, the job forgot which moments it had already answered, so it let a few very late plays back in.</p>
+<p>Now it remembers the last moment it answered for each account. A test repeats the crash and fails if that memory is missing. Both full runs after the fix had 0 wrong rows.</p>
+</section>
+
+<section>
+<h2>How it works</h2>
+<dl>
+<dt>Kafka</dt><dd>Carries the stream of plays.</dd>
+<dt>Flink, in Java</dt><dd>Keeps three numbers per account: plays and watch time in the last hour, and different titles in the last 24 hours.</dd>
+<dt>Iceberg</dt><dd>Keeps every number there ever was, for training models.</dd>
+<dt>Cassandra</dt><dd>Keeps the newest numbers, for live requests. One read typically takes 0.2 ms on the same computer.</dd>
+<dt>Spark</dt><dd>Recounts everything from the raw events, and builds training data that never sees the future.</dd>
+<dt>Similar titles</dt><dd>Each title gets a vector learned from what people watch together. The search found all of the true 10 nearest titles, for 1,000 titles.</dd>
+</dl>
+</section>
+
+<section class="teal">
+<h2>What this does not prove</h2>
+<ul class="limits">
+<li>It runs on one computer with made-up events. It has not run on a cluster or with real traffic.</li>
+<li>The made-up viewers have simple tastes, so finding similar titles is much easier here than with real people.</li>
+<li>An account’s numbers change only when it plays something new.</li>
+<li>About 1 of the 1.3 seconds is spent waiting for events that arrive out of order. That is a choice: a shorter wait would set more plays aside.</li>
+</ul>
+</section>
+</main>
+<footer>By Heidi Wang. Built with Claude Code. The project code is private.</footer>
+<script>
+{
+const root=document.documentElement,items=[...document.querySelectorAll('#plays li')],count=document.getElementById('count'),next=document.getElementById('next');
+const said=['1 play so far.','2 plays so far.','3 plays so far.','Still 3 plays. The repeat does not count.','The answer at 10:03 stays 3 plays.'];
+let shown=1;
+const draw=()=>{items.forEach((li,i)=>li.classList.toggle('wait',i>=shown));count.textContent=said[shown-1];next.textContent=shown<items.length?'Next event':'Start again'};
+next.onclick=()=>{shown=shown<items.length?shown+1:1;draw()};
+root.classList.add('js');next.hidden=false;draw();
+}
+</script>
+</body>
+</html>
